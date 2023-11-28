@@ -53,6 +53,7 @@ In this object we identify the following fields:
 Next, the first step for the user is to create a new credential using the `navigator.credentials` API by calling `naviagtor.credentials.create()` in the client browser. Such as:
 
 ```js
+// Extracted from https://webauthn.guide by Duo Security
 const credential = await navigator.credentials.create({
     publicKey: publicKeyCredentialCreationOptions
 });
