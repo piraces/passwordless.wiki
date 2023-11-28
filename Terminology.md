@@ -1,5 +1,3 @@
-# Terms
-
 The following terms are important when trying to understand some of the concepts we are covering in the documentation:
 
 - Relying party
