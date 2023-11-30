@@ -4,7 +4,7 @@ In this wiki we provide documentation, concepts, resources and others about the 
 
 ## Table of contents
 
+- [Resources](https://github.com/piraces/passwordless/wiki/Resources)
 - [Terminology](https://github.com/piraces/passwordless/wiki/Terminology)
 - [The WebAuthn flow](https://github.com/piraces/passwordless/wiki/The-WebAuthn-flow)
-- [Resources](https://github.com/piraces/passwordless/wiki/Resources)
 
