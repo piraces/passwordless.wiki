@@ -96,9 +96,48 @@ After obtaining the `PublicKeyCredential` object, it is sent to the server to va
 
 # Authentication
 
+Once we are already registered, we can now be authenticated. This process consist of creating an assertion during the authentication itself, which is proof that the user is in possession of the private key. This assertion contains a signature created using the private key from the user (proving that is that user). Then the server will use the public key retrieved during the registration to verify the signature. \[1\]
+
 ## Getting the credential options
 
+Somewhat similar as in the registration process, we will have to retrieve the credential options from the server which will indicate the allowed mechanisms and what to do.
+
+For example:
+```js
+// Extracted from https://webauthn.guide by Duo Security
+const publicKeyCredentialRequestOptions = {
+    challenge: Uint8Array.from(
+        randomStringFromServer, c => c.charCodeAt(0)),
+    allowCredentials: [{
+        id: Uint8Array.from(
+            credentialId, c => c.charCodeAt(0)),
+        type: 'public-key',
+        transports: ['usb', 'ble', 'nfc'],
+    }],
+    timeout: 60000,
+}
+```
+
+In this object we identify the following fields:
+- `challenge`: random generated number of bytes on the server.
+- `allowCredentials`: sets which credentials are allowed for the user.
+  - `id`: the id saved during the registration phase.
+  - `type`: the type of the public key.
+  - `transports`: `usb`, `nfc`, `ble`, `smart-card`, `hybrid` (authentication on computer using smartphone), `internal` (platform authenticators not removable from the device).
+- `timeout`: time to perform the authentication flow.
+
+
 ## Getting the credential
+
+After getting the credential options from the server we will be getting the credentials from the user's browser, using `navigator.credentials.get()`. This will retrieve the credential generated during registration with a signature included.
+
+For example:
+```js
+// Extracted from https://webauthn.guide by Duo Security
+const credential = await navigator.credentials.get({
+    publicKey: publicKeyCredentialRequestOptions
+});
+```
 
 ## Perform the authentication
 
